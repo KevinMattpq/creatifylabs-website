@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #000000;
+
+  --brand: #ca0000;
+  --brand-hover: #a80000;
+  --brand-light: #ff3333;
+
+  /* Secondary accent — warm sunflower yellow that pairs with the brand red */
+  --accent: #ffc83d;
+  --accent-light: #ffd970;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter); /* trying Inter; was var(--font-syne) */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-reveal-up {
+  opacity: 0;
+  animation: reveal-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reveal-up-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.animate-reveal-up-delay-2 {
+  animation-delay: 0.3s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Scrolling marquee — the track holds the items twice, so -50% loops seamlessly */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Geometric shapes borrowed from the award cutout */
+.shape-slash {
+  clip-path: polygon(38% 0, 100% 0, 62% 100%, 0 100%);
+}
+
+.shape-triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Entrance animations: just show the content */
+  .animate-reveal-up {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .animate-float {
+    animation: none !important;
+  }
+
+  /* Show the marquee as a static, wrapped list instead of a moving band */
+  .animate-marquee {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100% !important;
+  }
+
+  .marquee-copy {
+    display: none !important;
+  }
+}
